@@ -1,14 +1,14 @@
-export const siteTitle =
-  "Carlos Reinoso | Building a Creative Life in Tech, Property, Music & Travel";
+export const siteTitle = "Carlos Reinoso | AI Builders: free AI lessons";
 
 export const siteDescription =
-  "Explore expert web development, profitable property investments, inspiring music, and immersive travel experiences. Your gateway to innovation and success.";
+  "Go from using AI to building with it. Free visual AI lessons with quizzes, the History of AI documentary and the AI Builders community.";
 
 export const metadataHome = {
+  metadataBase: new URL("https://carlosreinoso.co.uk"),
   title: siteTitle,
   description: siteDescription,
   keywords:
-    "Web Development, Property Investment, Music, Travel, Digital Nomad, Online Business, Passive Income",
+    "AI Builders, learn AI, AI for beginners, AI fundamentals, what is AI, history of AI, AI course, free AI lessons",
   robots: "index, follow",
   icons: {
     icon: "/favicons/home.ico",
@@ -20,10 +20,10 @@ export const metadataHome = {
     site_name: "Carlos Reinoso",
     images: [
       {
-        url: "/favicons/landing.ico",
-        width: 1200,
-        height: 630,
-        alt: siteTitle,
+        url: "/home/lessons/history-of-ai.jpg",
+        width: 1280,
+        height: 720,
+        alt: "The History of AI",
       },
     ],
     type: "website",

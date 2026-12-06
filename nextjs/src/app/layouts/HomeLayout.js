@@ -1,9 +1,4 @@
-// import "../../styles/landing.css";
-
+// The home page draws its own full-width background (src/app/home.css), so no padding or max width here.
 export default function HomeLayout({ children }) {
-  return (
-    <body className="bg-primary px-4 sm:px-12 md:px-24 max-w-screen-2xl mx-auto">
-      {children}
-    </body>
-  );
+  return <body className="bg-[#10131a]">{children}</body>;
 }

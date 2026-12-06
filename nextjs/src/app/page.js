@@ -1,91 +1,172 @@
-"use client";
+// carlosreinoso.co.uk home: one job, get people into the AI Builders school or watching the lessons.
+// Every click is sent to GA4 as a "home_click" event (link_name, link_url); playing the video sends play_<name>.
+import { TrackedLink, VideoPlayer } from "@/components/home/Tracked";
+import "./home.css";
 
-import SocialMediaIcons from "@/components/common/SocialMediaIcons";
-import WebsiteBy from "@/components/common/WebsiteBy";
-import Image from "next/image";
-import Link from "next/link";
+const UTM = "utm_source=website&utm_medium=home";
+const SCHOOL = "https://school.carlosreinoso.co.uk";
+const JOIN = `${SCHOOL}/?${UTM}`;
+const CHANNEL = "https://www.youtube.com/@carlos.reinoso?sub_confirmation=1";
 
-const links = [
+const FEATURED = {
+  id: "2-F3jzTTqSU",
+  title: "The History of AI",
+  sub: "The hype, the two AI winters and the long road to deep learning",
+  thumb: "/home/lessons/history-of-ai.jpg",
+};
+
+const LESSONS = [
   {
-    href: "https://school.carlosreinoso.co.uk/",
-    title: "AI Builders",
-    description:
-      "My free community for going from using AI to building with it",
-    imageSrc: "/home/ai-builders.jpg",
+    n: 1,
+    slug: "what-is-ai",
+    video: "Y9CWlPbNCWI",
+    title: "What Is AI?",
+    sub: "What actually changed, explained simply",
+    thumb: "/home/lessons/what-is-ai.jpg",
   },
   {
-    href: "/web-dev",
-    title: "Web Development",
-    description: "Portfolio & coding projects",
-    imageSrc: "/home/web-dev.png",
+    n: 2,
+    slug: "ai-in-everyday-life",
+    video: "fzn11P8YphA",
+    title: "AI in Everyday Life",
+    sub: "Spot the real AI inside the apps you use",
+    thumb: "/home/lessons/ai-in-everyday-life.jpg",
   },
   {
-    href: "/property",
-    title: "Property Investing",
-    description: "I source deals and renovate rundown houses",
-    imageSrc: "/home/property.png",
+    n: 3,
+    slug: "llms-agents-and-agi",
+    video: "ZAVcCuQjYgI",
+    title: "LLMs, Agents and AGI",
+    sub: "How chatbots became agents, and the AGI debate",
+    thumb: "/home/lessons/llms-agents-and-agi.jpg",
   },
   {
-    href: "/vcard",
-    title: "eBusiness Card Creator",
-    description:
-      "A web app that allows you to create your own digital business QR code",
-    imageSrc: "/home/vcard.png",
-  },
-  {
-    href: "/books",
-    title: "Books",
-    description: "Book notes and reflections. Plus my very own manga - Amara",
-    imageSrc: "/home/books.jpg",
-  },
-  {
-    href: "/music",
-    title: "Music",
-    description:
-      "Sharing my music - chill, emotive, and heartfelt compositions.",
-    imageSrc: "/home/music.png",
-  },
-  {
-    href: "/travel",
-    title: "Travel",
-    description:
-      "Motorcycle trip from London to Japan",
-    imageSrc: "/home/travel.jpg",
+    n: 4,
+    slug: "history-of-ai",
+    video: "2-F3jzTTqSU",
+    title: "The History of AI",
+    sub: "The people who didn't quit",
+    thumb: "/home/lessons/history-of-ai.jpg",
   },
 ];
 
+const PERKS = [
+  ["Visual lessons + quizzes", "Every video has an interactive lesson page and a quiz, so it actually sticks."],
+  ["A clear path", "From “what is AI?” to building your own AI tools, one step at a time."],
+  ["Help from me", "Ask questions, share what you're building and learn with other builders."],
+];
+
+const ArrowIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+const YouTubeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z" />
+  </svg>
+);
+
 export default function HomePage() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-8 bg-white dark:bg-black">
-     
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full max-w-4xl">
-        {links.map(({ href, title, description, imageSrc }) => (
-          <Link href={href} key={href} className="group">
-            <div className="flex flex-col h-full min-h-[320px] border border-gray-200 dark:border-gray-700 rounded-2xl transition duration-300 hover:border-gray-400 dark:hover:border-gray-500 hover:shadow-lg overflow-hidden">
-              <div className="relative w-full h-40">
-                <Image
-                  src={imageSrc}
-                  alt={title}
-                  fill
-                  className="object-cover"
-                />
+    <main className="hp">
+      {/* Hero */}
+      <section className="hp-hero">
+        <img className="hp-avatar" src="/links/carlos.jpg" alt="Carlos Reinoso" width="88" height="88" />
+        <p className="hp-kicker">AI Builders · free AI school</p>
+        <h1 className="hp-title">
+          Go from <em>using</em> AI to <em>building</em> with it
+        </h1>
+        <p className="hp-lead">
+          Short visual lessons that explain how AI really works, with a quiz for each one and a community to build
+          alongside. Start free today.
+        </p>
+        <div className="hp-ctas">
+          <TrackedLink name="hero_join_school" href={JOIN} className="hp-btn hp-btn-gold">
+            Join AI Builders, free <ArrowIcon />
+          </TrackedLink>
+          <a href="#latest" className="hp-btn hp-btn-ghost">
+            Watch the latest lesson
+          </a>
+        </div>
+      </section>
+
+      {/* Latest video */}
+      <section id="latest" className="hp-section">
+        <h2 className="hp-h2">
+          <span className="hp-new">NEW</span> {FEATURED.title}
+        </h2>
+        <p className="hp-sub">{FEATURED.sub}</p>
+        <VideoPlayer id={FEATURED.id} title={FEATURED.title} thumb={FEATURED.thumb} name="featured_history_of_ai" />
+        <div className="hp-after-video">
+          <TrackedLink
+            name="featured_lesson_page"
+            href={`${SCHOOL}/learn/ai-fundamentals/history-of-ai/?${UTM}`}
+            className="hp-btn hp-btn-gold"
+          >
+            Take the lesson + quiz <ArrowIcon />
+          </TrackedLink>
+          <TrackedLink name="featured_subscribe" href={CHANNEL} className="hp-btn hp-btn-ghost">
+            <YouTubeIcon /> Subscribe on YouTube
+          </TrackedLink>
+        </div>
+      </section>
+
+      {/* Course */}
+      <section className="hp-section">
+        <h2 className="hp-h2">AI Fundamentals</h2>
+        <p className="hp-sub">The free course. Watch in order, or jump to what you need.</p>
+        <div className="hp-lessons">
+          {LESSONS.map((l) => (
+            <article key={l.slug} className="hp-lesson">
+              <TrackedLink name={`lesson_${l.n}_thumb`} href={`https://youtu.be/${l.video}`} className="hp-lesson-thumb">
+                <img src={l.thumb} alt={l.title} loading="lazy" />
+                <span className="hp-lesson-n">Lesson {l.n}</span>
+              </TrackedLink>
+              <div className="hp-lesson-body">
+                <h3>{l.title}</h3>
+                <p>{l.sub}</p>
+                <div className="hp-lesson-links">
+                  <TrackedLink name={`lesson_${l.n}_watch`} href={`https://youtu.be/${l.video}`}>
+                    <YouTubeIcon /> Watch
+                  </TrackedLink>
+                  <TrackedLink
+                    name={`lesson_${l.n}_quiz`}
+                    href={`${SCHOOL}/learn/ai-fundamentals/${l.slug}/?${UTM}`}
+                  >
+                    Lesson + quiz <ArrowIcon />
+                  </TrackedLink>
+                </div>
               </div>
-              <div className="flex flex-col flex-grow p-4">
-                <h5 className="text-xl font-semibold mb-1 transition-colors duration-300 group-hover:text-third">
-                  {title}
-                </h5>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {description}
-                </p>
-                <div className="flex-grow" />
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-      <SocialMediaIcons home={false} />
-      <div className="mt-4" />
-      <WebsiteBy />
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Why join */}
+      <section className="hp-section hp-join">
+        <h2 className="hp-h2">Why join AI Builders?</h2>
+        <ul className="hp-perks">
+          {PERKS.map(([t, d]) => (
+            <li key={t}>
+              <strong>{t}</strong>
+              <span>{d}</span>
+            </li>
+          ))}
+        </ul>
+        <TrackedLink name="bottom_join_school" href={JOIN} className="hp-btn hp-btn-gold hp-btn-big">
+          Join AI Builders, it&apos;s free <ArrowIcon />
+        </TrackedLink>
+        <p className="hp-fine">Want more? AI Builders Pro adds weekly Q&amp;A and reviews of what you&apos;re building.</p>
+      </section>
+
+      <footer className="hp-foot">
+        <TrackedLink name="footer_youtube" href={CHANNEL}>YouTube</TrackedLink>
+        <TrackedLink name="footer_instagram" href="https://www.instagram.com/carlos.reinoso_/">Instagram</TrackedLink>
+        <TrackedLink name="footer_linkedin" href="https://www.linkedin.com/in/carlos-reinoso-bless/">LinkedIn</TrackedLink>
+        <TrackedLink name="footer_email" href="mailto:hello@carlosreinoso.co.uk" newTab={false}>Email</TrackedLink>
+      </footer>
     </main>
   );
 }
