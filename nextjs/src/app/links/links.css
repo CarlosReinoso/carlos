@@ -1,0 +1,32 @@
+/* carlosreinoso.co.uk/links */
+.links-page{min-height:100vh;background:#10131a;position:relative;color:#f5ecd9;
+  font-family:var(--font-raleway),system-ui,sans-serif;display:flex;justify-content:center;padding:48px 16px 64px}
+.lp-wrap{width:100%;max-width:460px;display:flex;flex-direction:column;align-items:center}
+.lp-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid #d8b968;box-shadow:0 0 24px rgba(185,160,255,.35)}
+.links-page .lp-name{margin:16px 0 4px;font-family:var(--font-philosopher),Georgia,serif;font-size:26px;letter-spacing:.02em;color:#f0dc9c}
+.links-page .lp-tag{margin:0 0 28px;color:#b9a0ff;font-size:15px;text-align:center}
+.lp-list{width:100%;display:flex;flex-direction:column;gap:14px}
+.lp-btn{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;border-radius:16px;text-decoration:none;color:inherit;
+  background:rgba(255,255,255,.05);border:1px solid rgba(216,185,104,.35);transition:transform .15s,border-color .15s,background .15s}
+.lp-btn:hover{transform:translateY(-2px);border-color:#d8b968;background:rgba(255,255,255,.08)}
+.lp-btn .lp-ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(185,160,255,.14);color:#f0dc9c}
+.lp-btn .lp-ic svg{width:22px;height:22px}
+.lp-txt{display:flex;flex-direction:column;min-width:0}
+.links-page .lp-label{font-weight:700;font-size:17px}
+.links-page .lp-sub{font-size:13px;color:#cbbfa6}
+.lp-feat{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;border-color:#d8b968;box-shadow:0 0 28px rgba(185,160,255,.25)}
+.lp-feat img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.lp-feat .lp-row{display:flex;align-items:center;gap:14px;padding:14px 16px}
+.lp-new{margin-left:auto;flex:none;font-size:11px;font-weight:700;letter-spacing:.12em;color:#10131a;background:#d8b968;border-radius:999px;padding:4px 9px}
+.lp-social{display:flex;gap:14px;margin-top:30px}
+.lp-sbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#f0dc9c;border:1px solid rgba(216,185,104,.4);
+  background:rgba(255,255,255,.04);transition:border-color .15s,transform .15s}
+.lp-sbtn:hover{border-color:#d8b968;transform:translateY(-2px)}
+.lp-sbtn svg{width:22px;height:22px}
+
+/* the lesson hero's network, fixed behind everything */
+.lp-net{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;pointer-events:none}
+.lp-net line{stroke:#b9a0ff;stroke-width:1.2}.lp-net line.hot{stroke:#7cc7ff;stroke-width:1.6}
+.lp-net circle{fill:#b9a0ff}.lp-net circle.me{fill:none;stroke:#7cc7ff;stroke-width:2}
+.lp-wrap{position:relative;z-index:1}
+.lp-btn,.lp-sbtn{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(16,19,26,.72)}
