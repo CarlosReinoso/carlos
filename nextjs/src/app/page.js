@@ -3,7 +3,8 @@
 // 3px line icons, uppercase eyebrows, fade-up reveals. Styles in ./home.css.
 // Every click is sent to GA4 as a "home_click" event (link_name, link_url); playing the video sends play_<name>.
 import { Reveal, TrackedLink, VideoPlayer } from "@/components/home/Tracked";
-import NetBackground from "./links/NetBackground";
+import HeroVideo from "@/components/home/HeroVideo";
+import NeuralCursor from "@/components/home/NeuralCursor";
 import "./home.css";
 
 const UTM = "utm_source=website&utm_medium=home";
@@ -81,27 +82,34 @@ export default function HomePage() {
       <Reveal />
 
       {/* Hero (same as the lessons: network behind a glass plate) */}
-      <section className="hp-hero">
-        <NetBackground className="hp-net" />
-        <div className="hp-plate">
-          <img className="hp-avatar" src="/links/carlos.jpg" alt="Carlos Reinoso" width="80" height="80" />
-          <p className="hp-eyebrow">AI Builders · Free AI school</p>
-          <h1 className="hp-title">
+      <section className="hp-hero hp-hero-video">
+        <HeroVideo />
+        <NeuralCursor />
+        <div className="hp-hero-content">
+          <span className="hp-by">
+            <img src="/links/carlos.jpg" alt="" width="28" height="28" /> Carlos Reinoso <i /> AI Builders
+          </span>
+          <h1 className="hp-title hp-title-video">
             Go from using AI
             <br />
             <span className="hp-grad">to building with it</span>
           </h1>
           <p className="hp-lead">
             Short visual lessons that explain how AI really works, with a quiz for each one and a community to build
-            alongside. Start free today.
+            alongside.
           </p>
-          <div className="hp-ctas">
-            <TrackedLink name="hero_join_school" href={JOIN} className="hp-btn hp-btn-main">
-              Join AI Builders, free <ArrowIcon />
-            </TrackedLink>
-            <a href="#latest" className="hp-btn hp-btn-ghost">
+          {/* lesson 3's capsule control: dark gradient pill + sheen, play button with ring, violet "on" button */}
+          <div className="hp-capsule">
+            <a href="#latest" className="hp-cap-btn hp-cap-watch">
+              <span className="hp-cap-play" aria-hidden="true">
+                <svg className="hp-cap-ring" viewBox="0 0 60 60"><circle pathLength="1" cx="30" cy="30" r="28" /></svg>
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z" /></svg>
+              </span>
               Watch the latest lesson
             </a>
+            <TrackedLink name="hero_join_school" href={JOIN} className="hp-cap-btn hp-cap-on">
+              Join AI Builders, free <ArrowIcon />
+            </TrackedLink>
           </div>
         </div>
         <a href="#latest" className="hp-scroll">Scroll to start ↓</a>
