@@ -1,7 +1,24 @@
 "use client";
 // Home page pieces that need the browser: links that report clicks to GA4, and a click-to-play YouTube player
 // (thumbnail first, the iframe loads only on click so the page stays fast).
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+// The lessons' fade-up reveal: .hp-reveal elements get .in as they scroll into view. Only armed once JS runs
+// (html.hp-anim), so the page is fully visible without JS or with reduced motion.
+export function Reveal() {
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+    const root = document.documentElement;
+    root.classList.add("hp-anim");
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
+      { rootMargin: "0px 0px -8% 0px" }
+    );
+    document.querySelectorAll(".hp-reveal").forEach((el) => io.observe(el));
+    return () => { io.disconnect(); root.classList.remove("hp-anim"); };
+  }, []);
+  return null;
+}
 
 export function track(name, href) {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {

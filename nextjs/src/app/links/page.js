@@ -1,8 +1,10 @@
 // carlosreinoso.co.uk/links — link-in-bio page (Instagram, YouTube, etc.).
-// Order: newest video first, then the school. Every click is sent to Google Analytics as a "link_click" event
+// Order: newest video first, then the school (A/B tested card, see SchoolCard.js). Every click is sent to Google Analytics as a "link_click" event
 // (same GA4 property as the rest of the site and the school).
 import LinkButton from "./LinkButton";
 import NetBackground from "./NetBackground";
+import SchoolCard from "./SchoolCard";
+import { headers } from "next/headers";
 import "./links.css";
 
 export const metadata = {
@@ -23,13 +25,7 @@ const LINKS = [
     image: "/links/history-of-ai.jpg",
     icon: "youtube",
     featured: true,
-  },
-  {
-    name: "ai_builders_school",
-    href: `https://school.carlosreinoso.co.uk/?${UTM}`,
-    label: "AI Builders",
-    sub: "Free AI lessons + quizzes",
-    icon: "school",
+    c: "#b9a0ff",
   },
 ];
 
@@ -39,19 +35,26 @@ const SOCIAL = [
   { name: "website", href: `https://carlosreinoso.co.uk/?${UTM}`, icon: "web", label: "Website" },
 ];
 
-export default function LinksPage() {
+export default function LinksPage({ searchParams }) {
+  // A/B: ?ab=b|c previews a variant; otherwise middleware's 50/50 cookie assignment (x-ab-school header)
+  const forced = searchParams?.ab;
+  const variant = forced === "b" || forced === "c" ? forced : headers().get("x-ab-school") || "b";
   return (
     <main className="links-page">
       <NetBackground />
       <div className="lp-wrap">
-        <img className="lp-avatar" src="/links/carlos.jpg" alt="Carlos Reinoso" width="96" height="96" />
-        <h1 className="lp-name">Carlos Reinoso</h1>
-        <p className="lp-tag">Learn AI through the stories behind it</p>
+        {/* avatar + name + tagline: one link back to the home page */}
+        <a className="lp-home" href={`/?${UTM}`} aria-label="Carlos Reinoso: go to the home page">
+          <img className="lp-avatar" src="/links/carlos.jpg" alt="" width="96" height="96" />
+          <h1 className="lp-name">Carlos Reinoso</h1>
+          <p className="lp-tag">Learn AI through the stories behind it</p>
+        </a>
 
         <div className="lp-list">
           {LINKS.map((l) => (
             <LinkButton key={l.name} {...l} />
           ))}
+          <SchoolCard variant={variant} />
         </div>
 
         <div className="lp-social">

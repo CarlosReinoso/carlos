@@ -35,8 +35,8 @@ function track(name, href) {
   }
 }
 
-export default function LinkButton({ name, href, label, sub, image, icon, featured, iconOnly }) {
-  const common = { href, target: "_blank", rel: "noopener", onClick: () => track(name, href) };
+export default function LinkButton({ name, href, label, sub, image, icon, featured, iconOnly, c }) {
+  const common = { href, target: "_blank", rel: "noopener", onClick: () => track(name, href), style: c ? { "--c": c } : undefined };
   if (iconOnly) {
     return (
       <a {...common} className="lp-sbtn" aria-label={label}>
@@ -57,7 +57,7 @@ export default function LinkButton({ name, href, label, sub, image, icon, featur
   if (featured) {
     return (
       <a {...common} className="lp-btn lp-feat">
-        <img src={image} alt={label} loading="eager" />
+        <span className="lp-thumb"><img src={image} alt={label} loading="eager" /></span>
         <span className="lp-row">{row}</span>
       </a>
     );

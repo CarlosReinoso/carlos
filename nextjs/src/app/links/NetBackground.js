@@ -1,9 +1,10 @@
 "use client";
 // The lesson pages' hero background (school lessons, #net): drifting nodes joined when close, pulled towards the
-// pointer. Same numbers and colours as the lessons. Fixed behind the whole page; still for reduced-motion users.
+// pointer. Same numbers and colours as the lessons. Used fixed behind /links and inside the home hero; still for
+// reduced-motion users.
 import { useEffect, useRef } from "react";
 
-export default function NetBackground() {
+export default function NetBackground({ className = "lp-net" }) {
   const ref = useRef(null);
   useEffect(() => {
     const svg = ref.current;
@@ -43,7 +44,7 @@ export default function NetBackground() {
       svg.innerHTML = s;
       if (!reduce) raf = requestAnimationFrame(frame);
     };
-    const onMove = (e) => { px = e.clientX; py = e.clientY; };
+    const onMove = (e) => { const b = svg.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; };
     const onLeave = () => { px = null; };
     const onResize = () => { size(); if (reduce) frame(); };
     size(); frame();
@@ -52,5 +53,5 @@ export default function NetBackground() {
     addEventListener("resize", onResize);
     return () => { cancelAnimationFrame(raf); removeEventListener("pointermove", onMove); document.removeEventListener("pointerleave", onLeave); removeEventListener("resize", onResize); };
   }, []);
-  return <svg ref={ref} className="lp-net" aria-hidden="true" />;
+  return <svg ref={ref} className={className} aria-hidden="true" />;
 }
