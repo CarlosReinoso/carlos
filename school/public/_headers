@@ -1,0 +1,7 @@
+# Hero videos for carlosreinoso.co.uk. File names are versioned (neural-v1-…), so a new cut gets a new name and
+# these can be cached for a year in browsers and at Cloudflare's edge.
+/media/*
+  Cache-Control: public, max-age=31536000, immutable
+  Access-Control-Allow-Origin: *
+  Timing-Allow-Origin: *
+  X-Content-Type-Options: nosniff
