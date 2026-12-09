@@ -1,9 +1,6 @@
-# *
 User-agent: *
 Allow: /
 
-# Host
-Host: https://carlosreinoso.co.uk
-
-# Sitemaps
-Sitemap: https://carlosreinoso.co.uk/sitemap.xml
+# The main site, and the school (AI Builders lessons) on its subdomain
+Sitemap: https://www.carlosreinoso.co.uk/sitemap.xml
+Sitemap: https://school.carlosreinoso.co.uk/sitemap.xml
