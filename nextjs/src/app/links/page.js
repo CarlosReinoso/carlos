@@ -10,13 +10,23 @@ import "./links.css";
 export const metadata = {
   metadataBase: new URL("https://carlosreinoso.co.uk"),
   title: "Carlos Reinoso · Links",
-  description: "The History of AI documentary, free AI lessons and everything else Carlos makes.",
-  openGraph: { title: "Carlos Reinoso · Links", images: ["/links/history-of-ai.jpg"] },
+  description: "Machine learning explained in 12 minutes, free AI lessons and everything else Carlos makes.",
+  openGraph: { title: "Carlos Reinoso · Links", images: ["/links/machine-learning.jpg"] },
 };
 
 const UTM = "utm_source=links&utm_medium=bio";
 
 const LINKS = [
+  {
+    name: "machine_learning_youtube",
+    href: "https://youtu.be/a-PdGWmCVgc",
+    label: "What Is Machine Learning?",
+    sub: "New lesson: how AI learns, in 12 minutes",
+    image: "/links/machine-learning.jpg",
+    icon: "youtube",
+    featured: true,
+    c: "#7cc7ff",
+  },
   {
     name: "history_of_ai_youtube",
     href: "https://youtu.be/2-F3jzTTqSU",
@@ -25,6 +35,7 @@ const LINKS = [
     image: "/links/history-of-ai.jpg",
     icon: "youtube",
     featured: true,
+    isNew: false,
     c: "#b9a0ff",
   },
 ];

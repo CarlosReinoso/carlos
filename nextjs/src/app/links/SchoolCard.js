@@ -69,7 +69,7 @@ export default function SchoolCard({ variant }) {
       <span className="so-ic"><Cap /></span>
       <span className="so-txt">
         <b>AI Builders</b>
-        <small>4 lessons · quizzes · community</small>
+        <small>5 lessons · quizzes · community</small>
         <span className="so-dots">{DOTS.map((c) => <i key={c} style={{ "--c": c }} />)}</span>
       </span>
       <span className="so-arrow"><Arrow /></span>

@@ -35,7 +35,7 @@ function track(name, href) {
   }
 }
 
-export default function LinkButton({ name, href, label, sub, image, icon, featured, iconOnly, c }) {
+export default function LinkButton({ name, href, label, sub, image, icon, featured, isNew = true, iconOnly, c }) {
   const common = { href, target: "_blank", rel: "noopener", onClick: () => track(name, href), style: c ? { "--c": c } : undefined };
   if (iconOnly) {
     return (
@@ -51,7 +51,7 @@ export default function LinkButton({ name, href, label, sub, image, icon, featur
         <span className="lp-label">{label}</span>
         <span className="lp-sub">{sub}</span>
       </span>
-      {featured && <span className="lp-new">NEW</span>}
+      {featured && isNew && <span className="lp-new">NEW</span>}
     </>
   );
   if (featured) {
