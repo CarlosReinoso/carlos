@@ -4,12 +4,10 @@
 //   by src/middleware.js (preview either with /links?ab=b or ?ab=c).
 // GA4: "ab_impression" once per page view, and the usual "link_click", both with experiment + variant params.
 import { useEffect } from "react";
+import { LESSONS } from "../lessons.mjs";
 
 const EXPERIMENT = "links_school_card";
 const HREF = "https://school.carlosreinoso.co.uk/?utm_source=links&utm_medium=bio";
-const THUMBS = ["what-is-ai", "ai-in-everyday-life", "llms-agents-and-agi", "history-of-ai"];
-const DOTS = ["#b9a0ff", "#7cc7ff", "#7ee0b0", "#ffcf7a"];
-
 // gtag may not have loaded yet (GA loads after the page is interactive): queue on dataLayer, which gtag replays.
 function gtag() {
   if (typeof window === "undefined") return;
@@ -59,7 +57,7 @@ export default function SchoolCard({ variant }) {
           <span className="so-arrow"><Arrow /></span>
         </span>
         <span className="so-thumbs">
-          {THUMBS.map((t) => <img key={t} src={`/home/lessons/${t}.jpg`} alt="" loading="lazy" />)}
+          {LESSONS.slice(-4).map((lesson) => <img key={lesson.slug} src={lesson.thumb} alt="" loading="lazy" />)}
         </span>
       </a>
     );
@@ -69,8 +67,8 @@ export default function SchoolCard({ variant }) {
       <span className="so-ic"><Cap /></span>
       <span className="so-txt">
         <b>AI Builders</b>
-        <small>5 lessons · quizzes · community</small>
-        <span className="so-dots">{DOTS.map((c) => <i key={c} style={{ "--c": c }} />)}</span>
+        <small>{LESSONS.length} lessons · quizzes · community</small>
+        <span className="so-dots">{LESSONS.map((lesson) => <i key={lesson.slug} style={{ "--c": lesson.c }} />)}</span>
       </span>
       <span className="so-arrow"><Arrow /></span>
     </a>

@@ -6,39 +6,28 @@ import NetBackground from "./NetBackground";
 import SchoolCard from "./SchoolCard";
 import { headers } from "next/headers";
 import "./links.css";
+import { FEATURED, recentLessons } from "../lessons.mjs";
 
 export const metadata = {
   metadataBase: new URL("https://carlosreinoso.co.uk"),
   title: "Carlos Reinoso · Links",
-  description: "Machine learning explained in 12 minutes, free AI lessons and everything else Carlos makes.",
-  openGraph: { title: "Carlos Reinoso · Links", images: ["/links/machine-learning.jpg"] },
+  description: `${FEATURED.title} ${FEATURED.sub}. Free AI lessons by Carlos Reinoso.`,
+  openGraph: { title: "Carlos Reinoso · Links", images: [FEATURED.thumb] },
 };
 
 const UTM = "utm_source=links&utm_medium=bio";
 
-const LINKS = [
-  {
-    name: "machine_learning_youtube",
-    href: "https://youtu.be/a-PdGWmCVgc",
-    label: "What Is Machine Learning?",
-    sub: "New lesson: how AI learns, in 12 minutes",
-    image: "/links/machine-learning.jpg",
-    icon: "youtube",
-    featured: true,
-    c: "#7cc7ff",
-  },
-  {
-    name: "history_of_ai_youtube",
-    href: "https://youtu.be/2-F3jzTTqSU",
-    label: "The History of AI",
-    sub: "Full documentary on YouTube",
-    image: "/links/history-of-ai.jpg",
-    icon: "youtube",
-    featured: true,
-    isNew: false,
-    c: "#b9a0ff",
-  },
-];
+const LINKS = recentLessons.map((lesson, i) => ({
+  name: `${lesson.slug.replaceAll("-", "_")}_youtube`,
+  href: `https://youtu.be/${lesson.video}`,
+  label: lesson.title,
+  sub: lesson.sub,
+  image: lesson.thumb,
+  icon: "youtube",
+  featured: true,
+  isNew: i === 0,
+  c: lesson.c,
+}));
 
 const SOCIAL = [
   { name: "youtube_channel", href: "https://www.youtube.com/@carlos.reinoso", icon: "youtube", label: "YouTube" },

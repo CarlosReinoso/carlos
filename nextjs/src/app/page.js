@@ -6,29 +6,12 @@ import { Reveal, TrackedLink, VideoPlayer } from "@/components/home/Tracked";
 import HeroVideo from "@/components/home/HeroVideo";
 import NeuralCursor from "@/components/home/NeuralCursor";
 import "./home.css";
+import { C, LESSONS, FEATURED } from "./lessons.mjs";
 
 const UTM = "utm_source=website&utm_medium=home";
 const SCHOOL = "https://school.carlosreinoso.co.uk";
 const JOIN = `${SCHOOL}/?${UTM}`;
 const CHANNEL = "https://www.youtube.com/@carlos.reinoso?sub_confirmation=1";
-
-// lesson colours (school tokens): accent violet, cool blue, good green, warm amber
-const C = { accent: "#b9a0ff", cool: "#7cc7ff", good: "#7ee0b0", warm: "#ffcf7a" };
-
-const FEATURED = {
-  id: "a-PdGWmCVgc",
-  title: "What Is Machine Learning?",
-  sub: "How a computer learns from examples, explained in 12 minutes",
-  thumb: "/home/lessons/machine-learning.jpg",
-};
-
-const LESSONS = [
-  { n: 1, c: C.accent, slug: "what-is-ai", video: "Y9CWlPbNCWI", title: "What Is AI?", sub: "What actually changed, explained simply", thumb: "/home/lessons/what-is-ai.jpg" },
-  { n: 2, c: C.cool, slug: "ai-in-everyday-life", video: "fzn11P8YphA", title: "AI in Everyday Life", sub: "Spot the real AI inside the apps you use", thumb: "/home/lessons/ai-in-everyday-life.jpg" },
-  { n: 3, c: C.good, slug: "llms-agents-and-agi", video: "ZAVcCuQjYgI", title: "LLMs, Agents and AGI", sub: "How chatbots became agents, and the AGI debate", thumb: "/home/lessons/llms-agents-and-agi.jpg" },
-  { n: 4, c: C.warm, slug: "history-of-ai", video: "2-F3jzTTqSU", title: "The History of AI", sub: "The people who didn't quit", thumb: "/home/lessons/history-of-ai.jpg" },
-  { n: 5, c: C.accent, slug: "machine-learning", video: "a-PdGWmCVgc", title: "What Is Machine Learning?", sub: "How a computer learns from examples", thumb: "/home/lessons/machine-learning.jpg" },
-];
 
 // Icons drawn like the lessons' #li-* set: 72×72 canvas, 3px round line, coloured by --c, soft duotone fill.
 const Icon = ({ children }) => (
@@ -124,12 +107,12 @@ export default function HomePage() {
         <h2 className="hp-h2 hp-reveal">{FEATURED.title}</h2>
         <p className="hp-sub hp-reveal">{FEATURED.sub}</p>
         <div className="hp-glass hp-video-frame hp-reveal hp-d1" style={{ "--c": C.accent }}>
-          <VideoPlayer id={FEATURED.id} title={FEATURED.title} thumb={FEATURED.thumb} name="featured_machine_learning" />
+          <VideoPlayer id={FEATURED.video} title={FEATURED.title} thumb={FEATURED.thumb} name={`featured_${FEATURED.slug.replaceAll("-", "_")}`} />
         </div>
         <div className="hp-after-video hp-reveal hp-d2">
           <TrackedLink
             name="featured_lesson_page"
-            href={`${SCHOOL}/learn/ai-fundamentals/machine-learning/?${UTM}`}
+            href={`${SCHOOL}/learn/ai-fundamentals/${FEATURED.slug}/?${UTM}`}
             className="hp-btn hp-btn-main"
           >
             Take the lesson + quiz <ArrowIcon />
