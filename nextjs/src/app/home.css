@@ -30,7 +30,6 @@
 .hp-plate .hp-eyebrow{justify-content:center}
 .hp .hp-h2{margin:0;font-size:clamp(28px,4.4vw,42px);font-weight:820;letter-spacing:-.02em;line-height:1.15;color:var(--text)}
 .hp-sub{margin:8px 0 22px;color:var(--muted);font-size:clamp(16px,2vw,18px)}
-.hp-new{font-size:11px;font-weight:800;letter-spacing:.12em;color:#16121f;background:var(--accent);border-radius:99px;padding:3px 10px}
 .hp-chip{display:inline-block;width:fit-content;border:1px solid color-mix(in srgb,var(--c,var(--accent)) 40%,var(--line));border-radius:999px;padding:2px 11px;
   font-size:12.5px;font-weight:650;color:var(--c,var(--accent));background:#141821;margin-bottom:10px}
 

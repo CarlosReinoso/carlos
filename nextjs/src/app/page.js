@@ -6,7 +6,8 @@ import { Reveal, TrackedLink, VideoPlayer } from "@/components/home/Tracked";
 import HeroVideo from "@/components/home/HeroVideo";
 import NeuralCursor from "@/components/home/NeuralCursor";
 import "./home.css";
-import { C, LESSONS, FEATURED } from "./lessons.mjs";
+import NewBadge from "@/components/home/NewBadge";
+import { C, LESSONS, FEATURED, lessonUrl } from "./lessons.mjs";
 
 const UTM = "utm_source=website&utm_medium=home";
 const SCHOOL = "https://school.carlosreinoso.co.uk";
@@ -102,7 +103,7 @@ export default function HomePage() {
       {/* Latest video */}
       <section id="latest" className="hp-section">
         <p className="hp-eyebrow hp-reveal">
-          Latest lesson <span className="hp-new">NEW</span>
+          Latest lesson <NewBadge />
         </p>
         <h2 className="hp-h2 hp-reveal">{FEATURED.title}</h2>
         <p className="hp-sub hp-reveal">{FEATURED.sub}</p>
@@ -112,7 +113,7 @@ export default function HomePage() {
         <div className="hp-after-video hp-reveal hp-d2">
           <TrackedLink
             name="featured_lesson_page"
-            href={`${SCHOOL}/learn/ai-fundamentals/${FEATURED.slug}/?${UTM}`}
+            href={lessonUrl(FEATURED, UTM)}
             className="hp-btn hp-btn-main"
           >
             Take the lesson + quiz <ArrowIcon />
@@ -142,7 +143,7 @@ export default function HomePage() {
                   <TrackedLink name={`lesson_${l.n}_watch`} href={`https://youtu.be/${l.video}`}>
                     <YouTubeIcon /> Watch
                   </TrackedLink>
-                  <TrackedLink name={`lesson_${l.n}_quiz`} href={`${SCHOOL}/learn/ai-fundamentals/${l.slug}/?${UTM}`}>
+                  <TrackedLink name={`lesson_${l.n}_quiz`} href={lessonUrl(l, UTM)}>
                     Lesson + quiz <ArrowIcon />
                   </TrackedLink>
                 </div>

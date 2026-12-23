@@ -13,3 +13,7 @@ export const LESSONS = [
 
 export const FEATURED = LESSONS[LESSONS.length - 1];
 export const recentLessons = LESSONS.slice(-3).reverse();
+
+export function lessonUrl(lesson, tracking) {
+  return `https://school.carlosreinoso.co.uk/learn/ai-fundamentals/${lesson.slug}/?${tracking}`;
+}

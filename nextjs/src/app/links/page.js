@@ -1,7 +1,7 @@
 // carlosreinoso.co.uk/links — link-in-bio page (Instagram, YouTube, etc.).
 // Order: newest video first, then the school (A/B tested card, see SchoolCard.js). Every click is sent to Google Analytics as a "link_click" event
 // (same GA4 property as the rest of the site and the school).
-import LinkButton from "./LinkButton";
+import LinkButton, { LessonCard } from "./LinkButton";
 import NetBackground from "./NetBackground";
 import SchoolCard from "./SchoolCard";
 import { headers } from "next/headers";
@@ -16,18 +16,6 @@ export const metadata = {
 };
 
 const UTM = "utm_source=links&utm_medium=bio";
-
-const LINKS = recentLessons.map((lesson, i) => ({
-  name: `${lesson.slug.replaceAll("-", "_")}_youtube`,
-  href: `https://youtu.be/${lesson.video}`,
-  label: lesson.title,
-  sub: lesson.sub,
-  image: lesson.thumb,
-  icon: "youtube",
-  featured: true,
-  isNew: i === 0,
-  c: lesson.c,
-}));
 
 const SOCIAL = [
   { name: "youtube_channel", href: "https://www.youtube.com/@carlos.reinoso", icon: "youtube", label: "YouTube" },
@@ -51,15 +39,15 @@ export default function LinksPage({ searchParams }) {
         </a>
 
         <div className="lp-list">
-          {LINKS.map((l) => (
-            <LinkButton key={l.name} {...l} />
+          {recentLessons.map((lesson) => (
+            <LessonCard key={lesson.slug} lesson={lesson} isNew={lesson === FEATURED} tracking={UTM} />
           ))}
           <SchoolCard variant={variant} />
         </div>
 
         <div className="lp-social">
           {SOCIAL.map((s) => (
-            <LinkButton key={s.name} {...s} iconOnly />
+            <LinkButton key={s.name} {...s} />
           ))}
         </div>
       </div>

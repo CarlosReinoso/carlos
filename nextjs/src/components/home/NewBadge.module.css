@@ -1,0 +1,14 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #a2ffce, #62e9ac);
+  color: #082c20;
+  box-shadow: 0 0 16px #65efac40, inset 0 1px #ffffff70;
+  font-size: 11px;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: .12em;
+}

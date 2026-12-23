@@ -1,5 +1,6 @@
 "use client";
-// One link on the /links page. Sends a GA4 "link_click" event (link_name, link_url) before following the link.
+import NewBadge from "@/components/home/NewBadge";
+import { lessonUrl } from "../lessons.mjs";
 
 const ICONS = {
   youtube: (
@@ -12,13 +13,6 @@ const ICONS = {
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  ),
-  school: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true">
-      <path d="M2 9.5 12 4l10 5.5-10 5.5L2 9.5Z" />
-      <path d="M6 12v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3V12" />
-      <path d="M22 9.5V15" />
     </svg>
   ),
   web: (
@@ -35,36 +29,43 @@ function track(name, href) {
   }
 }
 
-export default function LinkButton({ name, href, label, sub, image, icon, featured, isNew = true, iconOnly, c }) {
-  const common = { href, target: "_blank", rel: "noopener", onClick: () => track(name, href), style: c ? { "--c": c } : undefined };
-  if (iconOnly) {
-    return (
-      <a {...common} className="lp-sbtn" aria-label={label}>
-        {ICONS[icon]}
-      </a>
-    );
-  }
-  const row = (
-    <>
-      <span className="lp-ic">{ICONS[icon]}</span>
-      <span className="lp-txt">
-        <span className="lp-label">{label}</span>
-        <span className="lp-sub">{sub}</span>
-      </span>
-      {featured && isNew && <span className="lp-new">NEW</span>}
-    </>
-  );
-  if (featured) {
-    return (
-      <a {...common} className="lp-btn lp-feat">
-        <span className="lp-thumb"><img src={image} alt={label} loading="eager" /></span>
-        <span className="lp-row">{row}</span>
-      </a>
-    );
-  }
+function linkProps(name, href) {
+  return { href, target: "_blank", rel: "noopener", onClick: () => track(name, href) };
+}
+
+export default function LinkButton({ name, href, label, icon }) {
   return (
-    <a {...common} className="lp-btn">
-      {row}
+    <a {...linkProps(name, href)} className="lp-sbtn" aria-label={label}>
+      {ICONS[icon]}
     </a>
+  );
+}
+
+export function LessonCard({ lesson, isNew, tracking }) {
+  const name = lesson.slug.replaceAll("-", "_");
+  return (
+    <article className="lp-feat" style={{ "--c": lesson.c }}>
+      <img src={lesson.thumb} alt="" loading={isNew ? "eager" : "lazy"} />
+      <div className="lp-details">
+        <div className="lp-heading">
+          <h2>{lesson.title}</h2>
+          {isNew && <NewBadge />}
+        </div>
+        <p>{lesson.sub}</p>
+        <div className="lp-actions">
+          <a {...linkProps(`${name}_youtube`, `https://youtu.be/${lesson.video}`)}
+            className="lp-watch" aria-label={`YouTube · ${lesson.title}`}>
+            {ICONS.youtube} YouTube
+          </a>
+          <a {...linkProps(`${name}_lesson`, lessonUrl(lesson, tracking))}
+            className="lp-lesson" aria-label={`Lesson + quiz · ${lesson.title}`}>
+            Lesson + quiz
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </article>
   );
 }
